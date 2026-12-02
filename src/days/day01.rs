@@ -4,7 +4,11 @@ fn process_input(input: &str) -> Vec<usize> {
     input
         .trim()
         .lines()
-        .map(|line| line.trim().parse::<usize>().unwrap())
+        .map(|line| {
+            line.trim()
+                .parse::<usize>()
+                .expect("couldn't parse integer from line")
+        })
         .collect()
 }
 
@@ -14,9 +18,8 @@ pub fn part_one(input: &str) -> usize {
         .counts()
         .iter()
         .sorted_by(|a, b| Ord::cmp(&b.1, &a.1))
-        .map(|(&&id, _count)| id)
+        .map(|(&id, _count)| id)
         .take(3)
-        .sorted_by(|a, b| Ord::cmp(&b, &a))
         .product()
 }
 
@@ -26,9 +29,8 @@ pub fn part_two(input: &str) -> usize {
         .counts()
         .iter()
         .sorted_by(|a, b| Ord::cmp(&a.1, &b.1))
-        .map(|(&&id, _count)| id)
+        .map(|(&id, _count)| id)
         .take(3)
-        .sorted_by(|a, b| Ord::cmp(&b, &a))
         .product()
 }
 
